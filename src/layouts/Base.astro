@@ -1,0 +1,89 @@
+---
+import { site } from '../site';
+import { icons } from '../icons';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: 'projects';
+}
+const { title, description, current } = Astro.props;
+const menu = [
+  { label: 'Projects', href: '/#projects', key: 'projects' },
+  { label: 'About', href: '/#about', key: 'about' },
+  // Appears once a resume is set in site.ts.
+  ...(site.resume ? [{ label: 'Resume', href: site.resume, key: 'resume' }] : []),
+  { label: 'Contact', href: '/#contact', key: 'contact' },
+];
+const profiles = [
+  { label: 'GitHub', href: site.github, icon: icons.github },
+  { label: 'LinkedIn', href: site.linkedin, icon: icons.linkedin },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07080c" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip pill" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap bar">
+        <a class="brand" href="/" aria-label={`${site.name}, home`}>
+          <img src="/parrot-emblem.svg" alt="" width="64" height="40" />
+          <span>{site.name}</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="menu">
+            {menu.map((item) => (
+              <li>
+                <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul class="profiles">
+            {profiles.map((profile) => (
+              <li>
+                <a href={profile.href} aria-label={profile.label}>
+                  <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <path d={profile.icon} />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <ul class="profiles">
+          {profiles.map((profile) => (
+            <li>
+              <a href={profile.href} aria-label={profile.label}>
+                <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d={profile.icon} />
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+        <p>{site.disclaimer}</p>
+      </div>
+    </footer>
+  </body>
+</html>
