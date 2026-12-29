@@ -1,0 +1,451 @@
+:root {
+  color-scheme: dark;
+  --ground: #07080c;
+  --panel: rgb(9 11 17 / 0.86);
+  --edge: rgb(255 255 255 / 0.12);
+  --text: #eef1f6;
+  --muted: #bcc4d2;
+  --blue: #5cbcf6;
+  --gold: #f7bd3a;
+  --bar: #0a0d14;
+  --bar-height: 4.25rem;
+  --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ground);
+  /* Keeps jumped-to sections and focused items clear of the sticky bar. */
+  scroll-padding-top: calc(var(--bar-height) + 1rem);
+  scrollbar-color: #3a4356 var(--ground);
+}
+
+/* A fixed layer rather than background-attachment, which phones ignore. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.6)),
+    url('/bg.jpg') center / cover no-repeat;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--text);
+  font: 1.0625rem/1.65 var(--sans);
+}
+
+::selection {
+  background: var(--gold);
+  color: #10131a;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--mono);
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+
+h2 {
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin: 0 0 1rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(100% - 2rem, 62rem);
+  margin-inline: auto;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bar);
+  border-bottom: 1px solid var(--edge);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  min-height: var(--bar-height);
+  padding-block: 0.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.25rem;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+nav,
+.menu,
+.profiles,
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+nav {
+  gap: 0.25rem 1.25rem;
+}
+
+.menu,
+.profiles {
+  gap: 0.25rem;
+}
+
+.menu a {
+  display: block;
+  padding: 0.375rem 0.75rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu a[aria-current] {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.profiles a {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.25rem;
+  color: var(--muted);
+}
+
+.brand:hover,
+.menu a:hover,
+.profiles a:hover {
+  color: var(--gold);
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--text);
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  transition:
+    border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.buttons {
+  gap: 0.75rem;
+}
+
+a.pill:hover {
+  border-color: var(--gold);
+  background: rgb(247 189 58 / 0.14);
+}
+
+.pill.off {
+  border-style: dashed;
+  border-color: var(--muted);
+  color: var(--muted);
+}
+
+.pill.solid {
+  background: var(--panel);
+}
+
+.skip {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  background: var(--ground);
+  translate: 0 -200%;
+}
+
+.skip:focus {
+  translate: 0 0;
+}
+
+main {
+  flex: 1 0 auto;
+  display: grid;
+  align-content: start;
+  gap: 4rem;
+  margin-block: 2rem 4rem;
+}
+
+.hero {
+  text-align: center;
+  padding-block: clamp(2rem, 6vh, 3.5rem);
+  border-color: transparent;
+  background: rgb(9 11 17 / 0.45);
+}
+
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 10vw, 6rem);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem 2.5rem;
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.intro img {
+  width: 11rem;
+  border: 2px solid var(--blue);
+  border-radius: 1.25rem;
+}
+
+.intro > div {
+  flex: 1 1 20rem;
+  max-width: 38rem;
+}
+
+.intro .buttons {
+  margin-top: 1.25rem;
+}
+
+.tab {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card.featured {
+  grid-column: 1 / -1;
+  border-color: rgb(247 189 58 / 0.6);
+}
+
+.card h3 {
+  font-size: 1.375rem;
+  margin: 0 0 0.75rem;
+}
+
+.card.featured h3 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+/* The title link stretches over the card, so the whole card opens the project. */
+.card h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.card:hover {
+  border-color: var(--blue);
+}
+
+.card a:focus-visible {
+  outline: none;
+}
+
+.card:focus-within {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.status {
+  align-self: flex-start;
+  width: fit-content;
+  margin-top: auto;
+  padding: 0.15rem 0.75rem;
+  border: 1px solid var(--blue);
+  border-radius: 999px;
+  color: var(--blue);
+  font-size: 0.875rem;
+}
+
+p.status:last-child {
+  margin-top: auto;
+}
+
+.project {
+  max-width: 46rem;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.project h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 6vw, 3rem);
+  overflow-wrap: anywhere;
+}
+
+.project h2 {
+  font-size: 1.25rem;
+  margin: 2rem 0 0.5rem;
+}
+
+.lede {
+  font-size: 1.25rem;
+}
+
+.project + p {
+  max-width: 46rem;
+  width: 100%;
+  margin: -2.5rem auto 0;
+}
+
+.footer {
+  background: var(--bar);
+  border-top: 1px solid var(--edge);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1.5rem;
+}
+
+.footer .mail {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer .mail:hover {
+  color: var(--gold);
+}
+
+.footer p {
+  max-width: 26rem;
+  margin: 0 0 0 auto;
+  text-align: right;
+}
+
+@media (max-width: 40rem) {
+  .footer .wrap {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer p {
+    margin: 0;
+    text-align: center;
+  }
+}
+
+/* Phones: emblem and icons on one row, links on the next. */
+@media (max-width: 40rem) {
+  :root {
+    --bar-height: 6.5rem;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  nav {
+    display: contents;
+  }
+
+  .menu {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
