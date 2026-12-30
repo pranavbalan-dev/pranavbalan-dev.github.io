@@ -21,3 +21,5 @@ One agent plans and writes tickets, others build on branches, a stronger model r
 ## How it was built
 
 With AI agents, using the same workflow.
+
+[Deliberately broken link](/no-such-page/)
